@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Monirul Hasan Mithu - Professional portfolio website showcasing web development skills and projects."
+  />
+  <title>Monirul Hasan Mithu | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121933;
+      --surface-2: #0f1730;
+      --text: #eaf0ff;
+      --muted: #a9b4d0;
+      --accent: #5eead4;
+      --accent-2: #60a5fa;
+      --border: #29355b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      --radius: 16px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: linear-gradient(180deg, #0b1020 0%, #0d1530 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max-width), 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 32, 0.75);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      gap: 26px;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background: rgba(94, 234, 212, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      display: inline-flex;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      color: #081122;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: #3f4f7f;
+      background: #11193a;
+    }
+
+    .hero-card,
+    .card {
+      background: linear-gradient(180deg, #131b37, #101833);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 9px 0;
+      color: var(--muted);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    }
+
+    .info-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .stats {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: #d3def8;
+      font-size: 0.86rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: #ced9f7;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      transition: 0.2s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      height: 170px;
+      display: grid;
+      place-items: center;
+      color: #8ea3d8;
+      background: linear-gradient(135deg, #1d284d, #18213e);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-body {
+      padding: 16px;
+    }
+
+    .project-body h3 {
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .tech {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tech span {
+      font-size: 0.78rem;
+      color: #c9d6f8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 7px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .contact-list li {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .contact-list a {
+      color: var(--text);
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+    }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      background: #0f1730;
+      border-radius: 8px;
+      color: #d0dcfc;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .projects,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 54px;
+      }
+
+      .project-thumb {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Monirul Hasan Mithu<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <span class="badge">Full-Stack Web Developer</span>
+        <h1>Monirul Hasan Mithu</h1>
+        <p>
+          I design and build complete web applications from frontend interface
+          to backend logic and data management. I focus on clean code, responsive
+          user experience, REST API integration, and scalable project structure.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View Work</a>
+          <a class="btn btn-secondary" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Quick Profile</h3>
+        <ul class="info-list">
+          <li><strong>Role:</strong> Full-Stack Web Developer</li>
+          <li><strong>Education:</strong> CSE Student</li>
+          <li><strong>Specialty:</strong> Frontend + Backend + Database</li>
+          <li><strong>Location:</strong> Dhaka, Bangladesh</li>
+          <li><strong>Email:</strong> monirul.hasan513@gmail.com</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section grid-2" id="about">
+      <article class="card">
+        <h2 class="section-title">About Me</h2>
+        <p class="muted">
+          I am a dedicated CSE student and full-stack web developer who enjoys
+          transforming ideas into complete, production-ready applications. I
+          work on both client-side and server-side development, and I like
+          building systems that are responsive, secure, and easy to maintain.
+          My goal is to deliver end-to-end digital products with clean architecture
+          and practical business value.
+        </p>
+        <div class="stats">
+          <span class="stat-chip">5+ Projects Completed</span>
+          <span class="stat-chip">2+ Years Learning</span>
+          <span class="stat-chip">10+ Technologies</span>
+          <span class="stat-chip">End-to-End Development</span>
+        </div>
+      </article>
+
+      <article class="card" id="skills">
+        <h2 class="section-title">Tech Stack</h2>
+        <p class="muted">
+          Tools and technologies I use to build complete full-stack web solutions.
+        </p>
+        <div class="skills">
+          <span class="skill">Frontend: HTML5, CSS3, JavaScript</span>
+          <span class="skill">Frontend Framework: React</span>
+          <span class="skill">Backend: Node.js, Express.js</span>
+          <span class="skill">Database: MongoDB, MySQL (Learning)</span>
+          <span class="skill">API: REST API, JSON</span>
+          <span class="skill">Auth: JWT, Session (Learning)</span>
+          <span class="skill">Tools: Git, GitHub, VS Code, Postman</span>
+          <span class="skill">Deployment: Vercel, Netlify</span>
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">C</span>
+          <span class="skill">C++</span>
+          <span class="skill">Responsive Design</span>
+          <span class="skill">Problem Solving</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="services">
+      <h2 class="section-title">What I Build as a Full-Stack Developer</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-thumb">Frontend Development</div>
+          <div class="project-body">
+            <h3>Modern Responsive UI</h3>
+            <p>
+              I build clean, fast, and mobile-first user interfaces with clear
+              navigation, reusable components, and accessibility-focused structure.
+            </p>
+            <div class="tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Backend Development</div>
+          <div class="project-body">
+            <h3>API and Server Logic</h3>
+            <p>
+              I create backend services with proper routing, validation, business
+              logic, and API integration to power dynamic web applications.
+            </p>
+            <div class="tech">
+              <span>Node.js</span><span>Express.js</span><span>REST API</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Database Management</div>
+          <div class="project-body">
+            <h3>Data Modeling and Persistence</h3>
+            <p>
+              I design and manage data structures for applications, including CRUD
+              operations, data validation, and query optimization basics.
+            </p>
+            <div class="tech">
+              <span>MongoDB</span><span>MySQL</span><span>CRUD</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 class="section-title">Featured Full-Stack Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-thumb">Portfolio Web Application</div>
+          <div class="project-body">
+            <h3>Portfolio Website</h3>
+            <p>
+              A modern personal portfolio with component-based sections, contact
+              features, and deployment-ready structure to showcase full-stack
+              development identity.
+            </p>
+            <div class="tech">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Deployment</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">C Banking System</div>
+          <div class="project-body">
+            <h3>C Banking System</h3>
+            <p>
+              A console-based banking app with account management, deposits,
+              withdrawals, and transaction tracking using file handling and
+              structured logic similar to backend workflow design.
+            </p>
+            <div class="tech">
+              <span>C</span><span>File Handling</span><span>Data Structures</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Task Manager App</div>
+          <div class="project-body">
+            <h3>Task Manager App</h3>
+            <p>
+              A task manager for creating and tracking tasks with persistent
+              storage and scalable logic, ready to integrate with backend APIs.
+            </p>
+            <div class="tech">
+              <span>JavaScript</span><span>LocalStorage</span><span>API Ready</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-grid">
+        <article class="card">
+          <h2 class="section-title">Contact</h2>
+          <p class="muted">
+            I am open to internships, freelance work, and collaboration on web
+            projects.
+          </p>
+          <ul class="contact-list">
+            <li>Email: <a href="mailto:monirul.hasan513@gmail.com">monirul.hasan513@gmail.com</a></li>
+            <li>Phone: <a href="tel:+8801521796217">+8801521796217</a></li>
+            <li>Location: Dhaka, Bangladesh</li>
+            <li>WhatsApp: <a href="https://wa.me/8801521796217" target="_blank" rel="noreferrer">Chat on WhatsApp</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">Availability</h2>
+          <p class="note">
+            Available for remote internship opportunities and junior web
+            development roles.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Monirul Hasan Mithu. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
